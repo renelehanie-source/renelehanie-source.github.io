@@ -1,0 +1,204 @@
+:root {
+    --accent: #c0873f;
+    --hover: rgb(204, 204, 174);
+}
+
+header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    /* justify-content: center; */
+    align-items: center;
+
+    position: sticky;
+    background-color: white;
+    top: 0;
+    z-index: 100;
+    border-radius: 15px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 12px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--accent);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    transform: translateY(-2px);
+}
+
+h1 {
+    margin: 15px auto;
+    font-size: 45px;
+}
+
+h2, h3 {
+    text-decoration: underline;
+    text-decoration-color: rgb(186, 186, 233);
+    text-underline-offset: 10px;
+    /* border: 2px solid black;
+    border-radius: 15px;
+    width: fit-content;
+    padding: 15px; */
+}
+
+.button {
+    background-color: var(--hover);
+    padding: 10px 15px 10px 15px;
+    border-radius: 15px;
+    border: 1px solid var(--accent);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+
+    display: inline-block;
+
+    text-decoration: none;
+    color: black;
+
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #a86f2f;
+    border-radius: 15px 0px 15px 0px;
+    /* padding: 12px 17px 12px 17px; */
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgb(0, 0, 0, 0.2);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    font-family: poppins, sans-serif;
+}
+
+section  {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+
+    /* text-align: center; */
+}
+
+.about-banner {
+    max-width: 100%;
+    height: auto;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* it only has 2 columns because it looks better this way*/
+    gap: 20px 40px;
+    list-style: lower-alpha;
+}
+
+.menu-desc {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.menu li:hover .menu-desc {
+    opacity: 1;
+}
+
+.menu li {
+    padding: 10px;
+}
+
+.menu li:hover{
+    background-color: var(--hover);
+    transition: background-color 0.3s ease;
+
+    border-radius: 15px;
+}
+
+footer {
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+        url("images/GT3_rear.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: var(--accent);
+    color: white;
+    padding: 5px 15px 15px 15px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* footer h3 {
+    text-decoration: underline;
+    text-decoration-color: rgb(4, 0, 255);
+    text-underline-offset: 10px;
+} */
+
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.copyright {
+    grid-column: 1 / -1;
+    margin: 15px -15px -15px -15px;
+    padding: 0 15px;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+input, textarea {
+    font-family: inherit;
+    width: 100%;
+
+    padding: 5px;
+    display: block;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+.contact {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        grid-template-columns: 1fr;
+        justify-content: start;
+    }
+
+    .footer {
+        margin: 0;
+    }
+
+    header {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        justify-content: center;
+        margin-bottom: 5px;
+    }
+}
+
+@media (hover: none) {
+    .menu-desc {
+        opacity: 1;
+    }
+}
